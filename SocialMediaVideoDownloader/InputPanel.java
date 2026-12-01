@@ -104,7 +104,7 @@ public class InputPanel extends GridPane {
             return;
         }
 
-        String urlLink = inputTextField.getText();
+        String urlLink = inputTextField.getText().trim();
         String getHtmlStr = urlParser.getStringFromURL(urlLink);
 
         if(twitterCheckBox.isSelected())
