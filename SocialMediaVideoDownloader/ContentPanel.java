@@ -1,5 +1,8 @@
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -21,8 +24,12 @@ public class ContentPanel extends GridPane {
     Label name = new Label("Name");
     Label description = new Label("Description");
     Label title = new Label("Title");
+    Label resolutionsBox = new Label("File Resolutions: ");
     Label thumbnailUrl = new Label("Image URL");
     ImageView imageView = new ImageView(image);
+    String []fileResolutions = {"m3u8_file", "480x270", "640x360", "1280x720", "1920x1080", "3840x2160"};
+    ObservableList<String> resolutions = FXCollections.observableArrayList("Initial Item");;
+    ComboBox<String> resolutionsComboBox = new ComboBox<>(resolutions);
 
     ContentPanel() {
         // HBox contentRow = new HBox(10);
@@ -62,6 +69,7 @@ public class ContentPanel extends GridPane {
 
         contentRow.getChildren().addAll(name);
         contentRow.getChildren().addAll(description);
+        contentRow.getChildren().addAll(resolutionsBox, resolutionsComboBox);
         // contentRow.getChildren().addAll(title);
         contentRow.getChildren().addAll(thumbnailUrl);
 
