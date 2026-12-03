@@ -9,6 +9,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import org.json.JSONObject;
 
 import javax.swing.*;
 import java.awt.*;
@@ -27,7 +28,6 @@ public class ContentPanel extends GridPane {
     Label resolutionsBox = new Label("File Resolutions: ");
     Label thumbnailUrl = new Label("Image URL");
     ImageView imageView = new ImageView(image);
-    String []fileResolutions = {"m3u8_file", "480x270", "640x360", "1280x720", "1920x1080", "3840x2160"};
     ObservableList<String> resolutions = FXCollections.observableArrayList("Initial Item");;
     ComboBox<String> resolutionsComboBox = new ComboBox<>(resolutions);
 
@@ -105,6 +105,13 @@ public class ContentPanel extends GridPane {
         System.out.println("imageUrl - : " + imageUrl);
         Image image = new Image(imageUrl);
         imageView.setImage(image);
+    }
+
+    public void setItemsIntoCombobox(JSONObject resolutionsObject){
+
+        for(int row = 0; row < resolutions.size(); row++){
+            resolutions.add(resolutionsObject.getString(Config.twitterResolutions[row]));
+        }
     }
 
     public void setName(String text){

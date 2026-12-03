@@ -145,6 +145,7 @@ public class InputPanel extends GridPane {
             contPanel.setDescription(description);
             contPanel.setThumbnailUrl(twitterXJson.getString("1280x720"));
             contPanel.setImage(urlImageTwitter);
+            contPanel.setItemsIntoCombobox(twitterXJson);
 
         } else if(facebookCheckBox.isSelected())
         {
