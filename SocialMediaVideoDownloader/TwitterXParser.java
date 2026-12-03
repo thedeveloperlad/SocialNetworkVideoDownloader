@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 
 public class TwitterXParser {
 
-    String []fileResolutions = {"m3u8_file", "480x270", "640x360", "1280x720", "1920x1080", "3840x2160"};
+    String []fileResolutions = {"m3u8", "480x270","270x480", "640x360", "360x640","1280x720","720x1280", "720x720", "1080x1080","1080x1920", "1920x1080", "3840x2160", "2160x3840"};
     int MAX_OBJECT_ROW = 120;
 
     public JSONObject TwitterXParserFile(String htmlString){
@@ -48,12 +48,7 @@ public class TwitterXParser {
             JSONArray variants = videoInfoJson.getJSONArray("variants");
 
             // Extract file resolutions
-            // JSONObject variantsResolutionsJson = extractFileResolutions(variants);
-
-            for(int row = 0; row < variants.length(); row++){
-                JSONObject mediaItem = variants.getJSONObject(row);
-                jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
-            }
+            jsonObject = extractFileResolutions(variants);
 
         } catch (JSONException e) {
             e.printStackTrace();
@@ -63,29 +58,16 @@ public class TwitterXParser {
 
     public JSONObject extractFileResolutions(JSONArray variants){
         JSONObject jsonObject = new JSONObject();
-        String startMarker = "/avc1/";
-        String endMarker = "0/";
         try{
-            for(int row = 1; row < variants.length(); row++){
-                JSONObject mediaItem = variants.getJSONObject(row);
-                String videoInfo = mediaItem.getString("url");
-                System.out.println("extractFileResolutions().videoInfo: " + videoInfo);
-                // "https://video.twimg.com/amplify_video/2128190938597961728/vid/avc1/480x270/5OBCfk6KHKNlB7yW.mp4?tag=14"
-                int markerStartIndex = videoInfo.indexOf(startMarker);
-
-                if (markerStartIndex != -1) {
-                    int startIndex = videoInfo.indexOf(startMarker);
-                    int endIndex = videoInfo.indexOf(endMarker);
-
-                    System.out.println("extractFileResolutions().startIndex: " + startIndex);
-                    System.out.println("extractFileResolutions().endIndex: " + endIndex);
-
-                    if(startIndex != endIndex){
-                        String resolution = videoInfo.substring(startIndex, endIndex+1);
-                        System.out.println("part 2 resolution: " + resolution);
+            for(int row = 0; row < fileResolutions.length; row++){
+                for(int col=0; col < variants.length(); col++){
+                    JSONObject mediaItem = variants.getJSONObject(col);
+                    String videoInfo = mediaItem.getString("url");
+                    String fileResolutionMatch = fileResolutions[row];
+                    if(videoInfo.contains(fileResolutionMatch)){
+                        jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
                     }
                 }
-                jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
             }
         } catch (JSONException e) {
             e.printStackTrace();
