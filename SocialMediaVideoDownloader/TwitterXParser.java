@@ -47,11 +47,46 @@ public class TwitterXParser {
             JSONObject videoInfoJson = new JSONObject(video_info);
             JSONArray variants = videoInfoJson.getJSONArray("variants");
 
+            // Extract file resolutions
+            // JSONObject variantsResolutionsJson = extractFileResolutions(variants);
+
             for(int row = 0; row < variants.length(); row++){
                 JSONObject mediaItem = variants.getJSONObject(row);
                 jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
             }
 
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+        return jsonObject;
+    }
+
+    public JSONObject extractFileResolutions(JSONArray variants){
+        JSONObject jsonObject = new JSONObject();
+        String startMarker = "/avc1/";
+        String endMarker = "0/";
+        try{
+            for(int row = 1; row < variants.length(); row++){
+                JSONObject mediaItem = variants.getJSONObject(row);
+                String videoInfo = mediaItem.getString("url");
+                System.out.println("extractFileResolutions().videoInfo: " + videoInfo);
+                // "https://video.twimg.com/amplify_video/2128190938597961728/vid/avc1/480x270/5OBCfk6KHKNlB7yW.mp4?tag=14"
+                int markerStartIndex = videoInfo.indexOf(startMarker);
+
+                if (markerStartIndex != -1) {
+                    int startIndex = videoInfo.indexOf(startMarker);
+                    int endIndex = videoInfo.indexOf(endMarker);
+
+                    System.out.println("extractFileResolutions().startIndex: " + startIndex);
+                    System.out.println("extractFileResolutions().endIndex: " + endIndex);
+
+                    if(startIndex != endIndex){
+                        String resolution = videoInfo.substring(startIndex, endIndex+1);
+                        System.out.println("part 2 resolution: " + resolution);
+                    }
+                }
+                jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
+            }
         } catch (JSONException e) {
             e.printStackTrace();
         }
