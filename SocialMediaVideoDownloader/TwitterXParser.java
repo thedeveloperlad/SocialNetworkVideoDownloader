@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 
 public class TwitterXParser {
 
-    String []fileResolutions = {"m3u8", "480x270","270x480", "640x360", "360x640","1280x720","720x1280", "720x720", "1080x1080","1080x1920", "1920x1080", "3840x2160", "2160x3840"};
+    String []fileResolutions = {"m3u8", "480x270","270x480", "640x360", "360x640","1280x720","720x1280", "720x720", "720x920", "1080x1350", "1080x1080","1080x1920", "1920x1080", "3840x2160", "2160x3840"};
     int MAX_OBJECT_ROW = 120;
 
     public JSONObject TwitterXParserFile(String htmlString){

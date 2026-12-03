@@ -1,6 +1,9 @@
+import org.json.JSONObject;
+
 public class FileStructure {
     String title;
     String urlMp4;
+    JSONObject streams;
     String name;
     String description;
     String thumbnailUrl; // Image URL
@@ -9,9 +12,10 @@ public class FileStructure {
     String contentUrl;
     String embedUrl;
 
-    public FileStructure(String title, String urlMp4, String name, String description, String thumbnailUrl, String uploadDate, String duration, String contentUrl, String embedUrl) {
+    public FileStructure(String title, String urlMp4, JSONObject stream, String name, String description, String thumbnailUrl, String uploadDate, String duration, String contentUrl, String embedUrl) {
         this.title = title;
         this.urlMp4 = urlMp4;
+        this.streams = stream;
         this.name = name;
         this.description = description;
         this.thumbnailUrl = thumbnailUrl;
@@ -27,6 +31,7 @@ public class FileStructure {
 
     public String getTitle(){ return title; }
     public String getUrlMp4(){ return urlMp4; }
+    public JSONObject getStreams(){ return streams; }
     public String getName(){ return name; }
     public String getDescription(){ return description; }
     public String getThumbnailUrl(){ return thumbnailUrl; }
@@ -37,6 +42,9 @@ public class FileStructure {
 
     public void setTitle(String title) { this.title = title;}
     public void setUrlMp4(String urlMp4) {this.urlMp4 = urlMp4;}
+    public void setStreams(JSONObject streams) {
+        this.streams = streams;
+    }
     public void setName(String name) {this.name = name;}
     public void setDescription(String description) {this.description = description;}
     public void setThumbnailUrl(String thumbnailUrl) {this.thumbnailUrl = thumbnailUrl;}

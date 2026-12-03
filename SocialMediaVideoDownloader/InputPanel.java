@@ -127,12 +127,14 @@ public class InputPanel extends GridPane {
             JSONObject twitterXJson = twitterXParser.TwitterXParserFile(dataRawStream);
             // System.out.println("Data Stream= \n" + twitterXJson);
 
-            String videoTwitterLink = twitterXJson.getString("1280x720");
+            // String resolution = twitterXParser.fileResolutions[twitterXParser.fileResolutions.length-1];
+            String videoTwitterLink = twitterXJson.getString("1280x720"); // change to JSONObject to send the links
             videoTwitterLink = videoTwitterLink.replaceAll("\\?tag=\\d+", "");
 
             //SEND CONTENT TO ContentPanel class.
             FileStructure fileStructure = new FileStructure("N/A",
                     videoTwitterLink,
+                    twitterXJson,
                     "N/A",
                     description,
                     urlImageTwitter, "", "", "", "");
@@ -170,6 +172,7 @@ public class InputPanel extends GridPane {
             //SEND CONTENT TO ContentPanel class.
             FileStructure fileStructure = new FileStructure(title,
                     mlbJson.getString("link"),
+                    mlbJson,
                     mlbJson.getString("name"),
                     mlbJson.getString("description"),
                     mlbJson.getString("image"), "", "", "", "");
@@ -192,6 +195,7 @@ public class InputPanel extends GridPane {
 
             FileStructure fileStructure = new FileStructure(milbJson.getString("name"),
                     milbJson.getString("link"),
+                    milbJson,
                     milbJson.getString("name"),
                     milbJson.getString("description"),
                     milbJson.getString("image"), "", "", "", "");
@@ -218,6 +222,7 @@ public class InputPanel extends GridPane {
 
             FileStructure fileStructure = new FileStructure(dailyMotionJson.getString("name"),
                     dailyMotionJson.getString("link"),
+                    dailyMotionJson,
                     dailyMotionJson.getString("name"),
                     dailyMotionJson.getString("description"),
                     dailyMotionJson.getString("image"), "", "", "", "");
