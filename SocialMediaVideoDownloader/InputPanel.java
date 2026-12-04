@@ -125,10 +125,11 @@ public class InputPanel extends GridPane {
 
             String dataRawStream = htmlParser.getMediaDataScriptType(htmlParser.getHtmlDocument(getHtmlStr));
             JSONObject twitterXJson = twitterXParser.TwitterXParserFile(dataRawStream);
-            // System.out.println("Data Stream= \n" + twitterXJson);
 
-            // String resolution = twitterXParser.fileResolutions[twitterXParser.fileResolutions.length-1];
-            String videoTwitterLink = twitterXJson.getString("1280x720"); // change to JSONObject to send the links
+            // populate Combobox
+            contPanel.setItemsIntoCombobox(twitterXJson);
+
+            String videoTwitterLink = twitterXJson.getString(contPanel.getFileResolution());
             videoTwitterLink = videoTwitterLink.replaceAll("\\?tag=\\d+", "");
 
             //SEND CONTENT TO ContentPanel class.
@@ -143,9 +144,8 @@ public class InputPanel extends GridPane {
 
             contPanel.setName("N/A");
             contPanel.setDescription(description);
-            contPanel.setThumbnailUrl(twitterXJson.getString("1280x720"));
+            contPanel.setThumbnailUrl(twitterXJson.getString(contPanel.getFileResolution()));
             contPanel.setImage(urlImageTwitter);
-            contPanel.setItemsIntoCombobox(twitterXJson);
 
         } else if(facebookCheckBox.isSelected())
         {

@@ -1,5 +1,6 @@
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
@@ -28,8 +29,9 @@ public class ContentPanel extends GridPane {
     Label resolutionsBox = new Label("File Resolutions: ");
     Label thumbnailUrl = new Label("Image URL");
     ImageView imageView = new ImageView(image);
-    ObservableList<String> resolutions = FXCollections.observableArrayList("Initial Item");;
+    ObservableList<String> resolutions = FXCollections.observableArrayList();
     ComboBox<String> resolutionsComboBox = new ComboBox<>(resolutions);
+    String resolution = "";
 
     ContentPanel() {
         // HBox contentRow = new HBox(10);
@@ -67,6 +69,8 @@ public class ContentPanel extends GridPane {
 
         // contentRow.getChildren().addAll(name, description, title, thumbnailUrl, imageView);
 
+        resolutionsComboBox.setOnAction(this::setResolutionsComboboxValue);
+
         contentRow.getChildren().addAll(name);
         contentRow.getChildren().addAll(description);
         contentRow.getChildren().addAll(resolutionsBox, resolutionsComboBox);
@@ -100,6 +104,15 @@ public class ContentPanel extends GridPane {
         this.add(fieldset, 0,0);
     }
 
+    private void setResolutionsComboboxValue(ActionEvent actionEvent) {
+        resolution = resolutionsComboBox.getValue();
+    }
+
+    public String getFileResolution(){
+        System.out.println("File resolution - : " + resolution);
+        return resolution;
+    }
+
     public void setImage(String imageUrl){
         // sFile file = new File(imageUrl);
         System.out.println("imageUrl - : " + imageUrl);
@@ -108,10 +121,16 @@ public class ContentPanel extends GridPane {
     }
 
     public void setItemsIntoCombobox(JSONObject resolutionsObject){
-
-        for(int row = 0; row < resolutions.size(); row++){
-            resolutions.add(resolutionsObject.getString(Config.twitterResolutions[row]));
+        resolutions.clear();
+        for(int row = 0; row < Config.twitterResolutions.length; row++){
+            if(resolutionsObject.has(Config.twitterResolutions[row])){
+                String fileResolution = Config.twitterResolutions[row];
+                resolutions.add(fileResolution);
+            }
         }
+
+        // set default to avoid crash
+        resolution = resolutions.get(resolutions.size() - 1);
     }
 
     public void setName(String text){
