@@ -33,7 +33,11 @@ public class ContentPanel extends GridPane {
     ComboBox<String> resolutionsComboBox = new ComboBox<>(resolutions);
     String resolution = "";
 
-    ContentPanel() {
+
+    private final FileStructure fileStructure;
+
+    ContentPanel(FileStructure fs) {
+        this.fileStructure = fs;
         // HBox contentRow = new HBox(10);
         VBox contentRow = new VBox(10);
         GridBagConstraints gbc = new GridBagConstraints();
@@ -104,8 +108,14 @@ public class ContentPanel extends GridPane {
         this.add(fieldset, 0,0);
     }
 
-    private void setResolutionsComboboxValue(ActionEvent actionEvent) {
+    public void setResolutionsComboboxValue(ActionEvent actionEvent) {
         resolution = resolutionsComboBox.getValue();
+        // setResolution(resolution);
+        System.out.println("File resolution - : " + resolution);
+
+        System.out.println("Twitter JSON - : " + fileStructure.getStreams().get(resolution));
+        //System.out.println("Twitter JSON - : " + inputPane.getTwitterJson().getString(resolution));
+        // Do: inputPane.setUrlText(fileStructure.getStreams().get(resolution).toString());
     }
 
     public String getFileResolution(){
@@ -147,6 +157,10 @@ public class ContentPanel extends GridPane {
 
     public void setThumbnailUrl(String text){
         thumbnailUrl.setText(text);
+    }
+
+    public void setResolution(String text) {
+        resolutionsComboBox.setValue(text);
     }
 
     private GridPane videoPane() {

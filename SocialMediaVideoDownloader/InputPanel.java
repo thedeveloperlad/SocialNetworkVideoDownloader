@@ -22,6 +22,7 @@ public class InputPanel extends GridPane {
     CheckBox milbCheckBox = new CheckBox("MiLB");
     CheckBox dailyMotionCheckBox = new CheckBox("Dailymotion");
     private String urlDownload = new String("");
+    JSONObject twitterUrlStreamsJson = new JSONObject();
 
     // TwitterParser twitterParser = new TwitterParser();
     URLParser urlParser = new URLParser();
@@ -32,9 +33,11 @@ public class InputPanel extends GridPane {
     DailyMotionParser dailyMotionParser = new DailyMotionParser();
 
     private final ContentPanel contPanel;
+    private final FileStructure structure;
 
-    InputPanel(ContentPanel contentPanel) {
+    InputPanel(ContentPanel contentPanel, FileStructure fs) {
         this.contPanel = contentPanel;
+        this.structure = fs;
         HBox contentRow = new HBox(10);
         HBox checkboxRow = new HBox(10);
         // GridPane innerGrid = new GridPane();
@@ -128,6 +131,7 @@ public class InputPanel extends GridPane {
 
             // populate Combobox
             contPanel.setItemsIntoCombobox(twitterXJson);
+            setTwitterJson(twitterXJson);
 
             String videoTwitterLink = twitterXJson.getString(contPanel.getFileResolution());
             videoTwitterLink = videoTwitterLink.replaceAll("\\?tag=\\d+", "");
@@ -141,6 +145,8 @@ public class InputPanel extends GridPane {
                     urlImageTwitter, "", "", "", "");
 
             setUrlText(fileStructure.getUrlMp4());
+            structure.setStreams(twitterXJson);
+            // fileStructure.setStreams(twitterXJson);
 
             contPanel.setName("N/A");
             contPanel.setDescription(description);
@@ -266,7 +272,17 @@ public class InputPanel extends GridPane {
     }
 
     public void setUrlText(String url){
+        System.out.println("File resolution url- : " + url);
         urlDownload = url;
+    }
+
+    public JSONObject getTwitterJson(){
+        return twitterUrlStreamsJson;
+    }
+
+    public void setTwitterJson(JSONObject twitterJson){
+        System.out.println("Twitter JSON - : " + twitterJson);
+        twitterUrlStreamsJson = twitterJson;
     }
 
     public String getUrlText(){

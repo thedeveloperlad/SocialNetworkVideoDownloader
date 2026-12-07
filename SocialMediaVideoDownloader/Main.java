@@ -25,8 +25,9 @@ import java.io.File;
 
 public class Main extends Application {
 
-    ContentPanel contentPanel = new ContentPanel();
-    InputPanel inputPane = new InputPanel(contentPanel);
+    FileStructure fileStructure = new FileStructure();
+    ContentPanel contentPanel = new ContentPanel(fileStructure);
+    InputPanel inputPane = new InputPanel(contentPanel, fileStructure);
     DownloadPanel downloadPanel = new DownloadPanel(inputPane);
 
     @Override
