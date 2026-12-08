@@ -116,6 +116,8 @@ public class ContentPanel extends GridPane {
         System.out.println("Twitter JSON - : " + fileStructure.getStreams().get(resolution));
         //System.out.println("Twitter JSON - : " + inputPane.getTwitterJson().getString(resolution));
         // Do: inputPane.setUrlText(fileStructure.getStreams().get(resolution).toString());
+        fileStructure.setUrlMp4(fileStructure.getStreams().get(resolution).toString().replaceAll("\\?tag=\\d+", ""));
+        // inputPane.setUrlText(fileStructure.getStreams().get(resolution).toString());
     }
 
     public String getFileResolution(){

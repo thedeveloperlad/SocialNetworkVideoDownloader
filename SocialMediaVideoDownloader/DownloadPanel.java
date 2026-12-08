@@ -26,11 +26,13 @@ public class DownloadPanel extends GridPane {
     TextField outputFileNameField = new TextField();
     CheckBox defaultCheckBox = new CheckBox();
     InputPanel inputPanel;
+    FileStructure fileStructure;
     ProgressBar progressBar = new ProgressBar(0);
     // progressBar.setPrefWidth(300);
 
-    DownloadPanel(InputPanel intPanel) {
+    DownloadPanel(InputPanel intPanel, FileStructure fs) {
         this.inputPanel = intPanel;
+        this.fileStructure = fs;
         HBox contentRow = new HBox(10);
 
         contentRow.setPadding(new Insets(8, 20, 10, 20));
@@ -76,6 +78,7 @@ public class DownloadPanel extends GridPane {
 
     private void downloadButtonClick(ActionEvent event) {
         System.out.println("URL: " + inputPanel.getUrlText());
+        System.out.println("fileStructure.URL= "+ fileStructure.getUrlMp4());
         String filePathName;
         if (defaultCheckBox.isSelected()) {
             filePathName = inputPanel.getUrlText();
@@ -96,7 +99,7 @@ public class DownloadPanel extends GridPane {
                 // @ Testing file name path
                 // downloadM3u8ToMp4(inputPanel.getUrlText(), downloadsPath.toString() + "\\"+ filePathName+".mp4");
             } else {
-                safeFile(inputPanel.getUrlText(), filePathName, defaultCheckBox.isSelected());
+                safeFile(fileStructure.getUrlMp4(), filePathName, defaultCheckBox.isSelected());
             }
         } catch(Exception e){
             System.out.println("Exception caught!");

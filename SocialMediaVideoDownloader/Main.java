@@ -28,7 +28,7 @@ public class Main extends Application {
     FileStructure fileStructure = new FileStructure();
     ContentPanel contentPanel = new ContentPanel(fileStructure);
     InputPanel inputPane = new InputPanel(contentPanel, fileStructure);
-    DownloadPanel downloadPanel = new DownloadPanel(inputPane);
+    DownloadPanel downloadPanel = new DownloadPanel(inputPane, fileStructure);
 
     @Override
     public void start(Stage primaryStage) {
