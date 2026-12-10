@@ -79,7 +79,6 @@ public class ContentPanel extends GridPane {
         contentRow.getChildren().addAll(description);
         contentRow.getChildren().addAll(resolutionsBox, resolutionsComboBox);
         // contentRow.getChildren().addAll(title);
-        contentRow.getChildren().addAll(thumbnailUrl);
 
         contentRow.getChildren().addAll(imageView);
 
@@ -110,14 +109,9 @@ public class ContentPanel extends GridPane {
 
     public void setResolutionsComboboxValue(ActionEvent actionEvent) {
         resolution = resolutionsComboBox.getValue();
-        // setResolution(resolution);
-        System.out.println("File resolution - : " + resolution);
-
-        System.out.println("Twitter JSON - : " + fileStructure.getStreams().get(resolution));
-        //System.out.println("Twitter JSON - : " + inputPane.getTwitterJson().getString(resolution));
-        // Do: inputPane.setUrlText(fileStructure.getStreams().get(resolution).toString());
+        // @ Testing println
+        // System.out.println("File resolution - : " + resolution);
         fileStructure.setUrlMp4(fileStructure.getStreams().get(resolution).toString().replaceAll("\\?tag=\\d+", ""));
-        // inputPane.setUrlText(fileStructure.getStreams().get(resolution).toString());
     }
 
     public String getFileResolution(){
