@@ -81,9 +81,9 @@ public class TwitterXParser {
         // System.out.println("RAW: " + htmlString);
         String xTwitterJsonRaw = "";
 
-        String startMarker = "result:$R[" + row + "]={kind:\"Result.Ok\"";
+        // String startMarker = "result:$R[" + row + "]={kind:\"Result.Ok\"";
+        String startMarker = "result:$R[" + row + "]={kind:0,value:";
         String endMarker = "],graphqlRequestStream:";
-
         int markerStartIndex = htmlString.indexOf(startMarker);
 
         if (markerStartIndex != -1) {
