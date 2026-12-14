@@ -16,7 +16,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.io.File;
 
-public class ContentPanel extends GridPane {
+public class ContentPanel extends GridPane implements Clearable {
 
     String userHome = System.getProperty("user.home");
     File file = new File(userHome + "/Downloads/HR8eJuVb0AAIs7S.jfif");
@@ -159,6 +159,16 @@ public class ContentPanel extends GridPane {
         resolutionsComboBox.setValue(text);
     }
 
+    @Override
+    public void clearSourceInputs() {
+        name.setText("");
+        description.setText("");
+        title.setText("");
+        thumbnailUrl.setText("");
+        imageView.setImage(null);
+    }
+
+    @Deprecated
     private GridPane videoPane() {
         HBox contentRow = new HBox(10);
         GridPane innerGrid = new GridPane();

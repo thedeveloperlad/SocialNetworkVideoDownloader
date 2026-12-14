@@ -1,4 +1,5 @@
 import javafx.event.ActionEvent;
+import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -18,20 +19,23 @@ import java.util.List;
 
 import javafx.concurrent.Task;
 
-public class DownloadPanel extends GridPane {
+public class DownloadPanel extends GridPane implements Clearable {
 
     Label statusLabel = new Label("");
     Button downloadButton = new Button("Download");
     Label fileName = new Label("File Name: ");
     TextField outputFileNameField = new TextField();
     CheckBox defaultCheckBox = new CheckBox();
+    Button clearButton = new Button("Clear Input");
     InputPanel inputPanel;
     FileStructure fileStructure;
+    ContentPanel contentPanel;
     ProgressBar progressBar = new ProgressBar(0);
     // progressBar.setPrefWidth(300);
 
-    DownloadPanel(InputPanel intPanel, FileStructure fs) {
+    DownloadPanel(InputPanel intPanel, ContentPanel cntPanel, FileStructure fs) {
         this.inputPanel = intPanel;
+        this.contentPanel = cntPanel;
         this.fileStructure = fs;
         HBox contentRow = new HBox(10);
 
@@ -39,6 +43,7 @@ public class DownloadPanel extends GridPane {
         contentRow.setAlignment(Pos.CENTER);
 
         downloadButton.setOnAction(this::downloadButtonClick);
+        clearButton.setOnAction(this::clearInput);
 
         defaultCheckBox.setSelected(true);
         defaultCheckBox.setOnAction(event -> {
@@ -51,7 +56,7 @@ public class DownloadPanel extends GridPane {
         outputFileNameField.setPrefWidth(380);
         defaultCheckBox.setText("Default Name");
 
-        contentRow.getChildren().addAll(fileName, outputFileNameField, defaultCheckBox, downloadButton, statusLabel);
+        contentRow.getChildren().addAll(fileName, outputFileNameField, defaultCheckBox, downloadButton, clearButton,statusLabel);
 
         Label paneTitle = new Label(" Download "); // Spaces prevent line collision
         paneTitle.setFont(Font.font("Arial", FontWeight.BOLD, 13));
@@ -105,6 +110,10 @@ public class DownloadPanel extends GridPane {
             System.out.println("Exception caught!");
         }
 
+    }
+
+    private void clearInput(ActionEvent event) {
+        clearSourceInputs();
     }
 
     public void setText(String text){
@@ -206,6 +215,13 @@ public class DownloadPanel extends GridPane {
         } else {
             throw new RuntimeException("FFmpeg failed with exit code: " + exitCode);
         }
+    }
+
+    @Override
+    public void clearSourceInputs() {
+        inputPanel.clearSourceInputs();
+        contentPanel.clearSourceInputs();
+        outputFileNameField.clear();
     }
 
     private static class DownloadTask extends Task<Void> {

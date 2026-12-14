@@ -10,7 +10,7 @@ import org.json.JSONObject;
 
 import java.net.URL;
 
-public class InputPanel extends GridPane {
+public class InputPanel extends GridPane implements Clearable {
 
     Label inputLabel = new Label("Insert URL: ");
     TextField inputTextField = new TextField();
@@ -287,5 +287,16 @@ public class InputPanel extends GridPane {
 
     public String getUrlText(){
         return urlDownload;
+    }
+
+    @Override
+    public void clearSourceInputs(){
+        inputTextField.clear();
+        twitterCheckBox.setSelected(false);
+        facebookCheckBox.setSelected(false);
+        instagramCheckBox.setSelected(false);
+        mlbCheckBox.setSelected(false);
+        milbCheckBox.setSelected(false);
+        dailyMotionCheckBox.setSelected(false);
     }
 }
