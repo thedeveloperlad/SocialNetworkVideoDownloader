@@ -10,7 +10,6 @@ import java.util.regex.Pattern;
 
 public class TwitterXParser {
 
-    String []fileResolutions = {"m3u8", "480x270","270x480", "640x360", "360x640","1280x720","720x1280", "720x720", "720x920", "1080x1350", "1080x1080","1080x1920", "1920x1080", "3840x2160", "2160x3840"};
     int MAX_OBJECT_ROW = 120;
 
     public JSONObject TwitterXParserFile(String htmlString){
@@ -59,13 +58,13 @@ public class TwitterXParser {
     public JSONObject extractFileResolutions(JSONArray variants){
         JSONObject jsonObject = new JSONObject();
         try{
-            for(int row = 0; row < fileResolutions.length; row++){
+            for(int row = 0; row < Config.twitterResolutions.length; row++){
                 for(int col=0; col < variants.length(); col++){
                     JSONObject mediaItem = variants.getJSONObject(col);
                     String videoInfo = mediaItem.getString("url");
-                    String fileResolutionMatch = fileResolutions[row];
+                    String fileResolutionMatch = Config.twitterResolutions[row];
                     if(videoInfo.contains(fileResolutionMatch)){
-                        jsonObject.put(fileResolutions[row], mediaItem.getString("url"));
+                        jsonObject.put(Config.twitterResolutions[row], mediaItem.getString("url"));
                     }
                 }
             }
