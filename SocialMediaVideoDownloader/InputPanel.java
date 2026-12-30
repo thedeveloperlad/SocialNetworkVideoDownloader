@@ -8,7 +8,9 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import org.json.JSONObject;
 
+import java.io.IOException;
 import java.net.URL;
+import java.util.List;
 
 public class InputPanel extends GridPane implements Clearable {
 
@@ -112,46 +114,64 @@ public class InputPanel extends GridPane implements Clearable {
 
         if(twitterCheckBox.isSelected())
         {
-            System.out.println("Twitter Checkbox is checked: ");
+            try{
+                System.out.println("Twitter Checkbox is checked: ");
 
-            if(urlLink.contains("?s=20")){
-                urlLink = urlLink.replace("?s=20","/video/1");
+                String tweetId = urlLink.replaceAll(".*?/status/(\\d+).*", "$1");
+                String syndicationUrl = "https://twimg.com/" + tweetId + "&token=a";
+                String json = urlParser.getStringFromURL(syndicationUrl).replace("\\/", "/");
+
+                System.out.println("JSON: " + json);
+
+                List<String> videoUrls = TwitterXParser.extractVideoUrls(urlLink);
+                videoUrls.forEach(System.out::println);
+
+                if(urlLink.contains("?s=20")){
+                    urlLink = urlLink.replace("?s=20","/video/1");
+                }
+
+                getHtmlStr = urlParser.getStringFromURL(urlLink);
+                System.out.println("HTML String: "+  getHtmlStr);
+                String description = htmlParser.getMetaProperty(htmlParser.getHtmlDocument(getHtmlStr), "description");
+                String urlImageTwitter =  htmlParser.getMetaProperty(htmlParser.getHtmlDocument(getHtmlStr), "image");
+
+                if(urlImageTwitter.contains("?format=webp&name=large")){
+                    urlImageTwitter = urlImageTwitter.replace("?format=webp&name=large",".jpg");
+                }
+
+                String dataRawStream = htmlParser.getMediaDataScriptType(htmlParser.getHtmlDocument(getHtmlStr));
+                JSONObject twitterXJson = twitterXParser.TwitterXParserFile(dataRawStream);
+
+                // populate Combobox
+                contPanel.setItemsIntoCombobox(twitterXJson);
+                setTwitterJson(twitterXJson);
+
+                String videoTwitterLink = twitterXJson.getString(contPanel.getFileResolution());
+                videoTwitterLink = videoTwitterLink.replaceAll("\\?tag=\\d+", "");
+
+                //SEND CONTENT TO ContentPanel class.
+                FileStructure fileStructure = new FileStructure("N/A",
+                        videoTwitterLink,
+                        twitterXJson,
+                        "N/A",
+                        description,
+                        urlImageTwitter, "", "", "", "");
+
+                setUrlText(fileStructure.getUrlMp4());
+                structure.setStreams(twitterXJson);
+                // fileStructure.setStreams(twitterXJson);
+
+                contPanel.setName("N/A");
+                contPanel.setDescription(description);
+                contPanel.setThumbnailUrl(twitterXJson.getString(contPanel.getFileResolution()));
+                contPanel.setImage(urlImageTwitter);
+            } catch (IOException e) {
+                e.printStackTrace();
+                // Optional: show an error message on your UI
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                e.printStackTrace();
             }
-
-            getHtmlStr = urlParser.getStringFromURL(urlLink);
-            String description = htmlParser.getMetaProperty(htmlParser.getHtmlDocument(getHtmlStr), "description");
-            String urlImageTwitter =  htmlParser.getMetaProperty(htmlParser.getHtmlDocument(getHtmlStr), "image");
-
-            if(urlImageTwitter.contains("?format=webp&name=large")){
-                urlImageTwitter = urlImageTwitter.replace("?format=webp&name=large",".jpg");
-            }
-
-            String dataRawStream = htmlParser.getMediaDataScriptType(htmlParser.getHtmlDocument(getHtmlStr));
-            JSONObject twitterXJson = twitterXParser.TwitterXParserFile(dataRawStream);
-
-            // populate Combobox
-            contPanel.setItemsIntoCombobox(twitterXJson);
-            setTwitterJson(twitterXJson);
-
-            String videoTwitterLink = twitterXJson.getString(contPanel.getFileResolution());
-            videoTwitterLink = videoTwitterLink.replaceAll("\\?tag=\\d+", "");
-
-            //SEND CONTENT TO ContentPanel class.
-            FileStructure fileStructure = new FileStructure("N/A",
-                    videoTwitterLink,
-                    twitterXJson,
-                    "N/A",
-                    description,
-                    urlImageTwitter, "", "", "", "");
-
-            setUrlText(fileStructure.getUrlMp4());
-            structure.setStreams(twitterXJson);
-            // fileStructure.setStreams(twitterXJson);
-
-            contPanel.setName("N/A");
-            contPanel.setDescription(description);
-            contPanel.setThumbnailUrl(twitterXJson.getString(contPanel.getFileResolution()));
-            contPanel.setImage(urlImageTwitter);
 
         } else if(facebookCheckBox.isSelected())
         {

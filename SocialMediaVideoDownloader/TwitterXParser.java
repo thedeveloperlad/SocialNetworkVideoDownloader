@@ -4,6 +4,13 @@ import org.json.JSONObject;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -12,10 +19,15 @@ public class TwitterXParser {
 
     int MAX_OBJECT_ROW = 120;
 
+    private static final Pattern TWEET_ID_PATTERN = Pattern.compile("/status/(\\d+)");
+    private static final Pattern TWIMG_VIDEO_PATTERN = Pattern.compile(
+            "https://video\\.twimg\\.com/(?:amplify_video|ext_tw_video)/[^\"'\\\\\\s]+"
+    );
+
     public JSONObject TwitterXParserFile(String htmlString){
         JSONObject jsonObject = new JSONObject();
         String rawTwitterJson = "";
-        for(int objectrow=0; objectrow<MAX_OBJECT_ROW;objectrow++) {
+        for(int objectrow=0; objectrow<MAX_OBJECT_ROW; objectrow++) {
             rawTwitterJson = XJsonMediaExtractor(htmlString, objectrow);
             if(!rawTwitterJson.equals("")){
                 break; // stop the thread.
@@ -105,6 +117,46 @@ public class TwitterXParser {
             }
         }
         return xTwitterJsonRaw;
+    }
+
+    //New approach to avoid web processing
+    public static List<String> extractVideoUrls(String tweetUrl) throws IOException, InterruptedException {
+        Matcher idMatcher = TWEET_ID_PATTERN.matcher(tweetUrl);
+        if (!idMatcher.find()) {
+            throw new IllegalArgumentException("Invalid tweet URL: " + tweetUrl);
+        }
+        String tweetId = idMatcher.group(1);
+
+        // Syndication endpoint returns JSON with video variants for public tweets
+        String apiUrl = "https://twimg.com" + tweetId + "&token=a";
+
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.NORMAL)
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder(URI.create(apiUrl))
+                .header("User-Agent", "Mozilla/5.0")
+                .header("Accept", "application/json")
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            throw new IOException("Failed to fetch tweet metadata: HTTP " + response.statusCode());
+        }
+
+        // Unescape slashes if present and extract all video.twimg.com URLs
+        String body = response.body().replace("\\/", "/");
+        Matcher urlMatcher = TWIMG_VIDEO_PATTERN.matcher(body);
+
+        List<String> urls = new ArrayList<>();
+        while (urlMatcher.find()) {
+            String found = urlMatcher.group();
+            if (!urls.contains(found)) {
+                urls.add(found);
+            }
+        }
+        return urls;
     }
 
     private static String extractBalancedJson(String text, int startIndex) {
